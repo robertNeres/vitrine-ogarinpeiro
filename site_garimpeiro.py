@@ -56,15 +56,16 @@ st.markdown(
     .brand-bar { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:8px 0 17px; border-bottom:1px solid #E8EBF0; }
     .brand-lockup { display:flex; align-items:center; gap:11px; }
     .brand-mark { width:43px; height:43px; display:grid; place-items:center; border-radius:14px; color:#fff; background:linear-gradient(145deg,#2877FF,#1553DC); font:800 14px Manrope,sans-serif; letter-spacing:-.5px; box-shadow:0 5px 14px #155eef2a; }
+    .brand-image { width:126px; height:74px; display:block; object-fit:contain; border-radius:9px; background:#0A1923; box-shadow:0 5px 15px #0B25351C; }
     .brand-name { color:#17233B; font:800 19px/1.1 'Manrope',sans-serif; letter-spacing:-.8px; }
     .brand-sub { display:block; margin-top:4px; color:#8993A5; font:700 8px/1 'DM Sans',sans-serif; letter-spacing:1.4px; }
     .social-nav { display:flex; flex-wrap:wrap; gap:8px; }
     .social-nav a { display:inline-flex; align-items:center; gap:7px; padding:9px 12px; border:1px solid #E5EAF2; border-radius:9px; color:#536176!important; background:#fff; font-size:11px; font-weight:700; text-decoration:none!important; transition:.18s; }
     .social-nav a:hover { border-color:#B9D0FA; color:#155EEF!important; background:#F5F8FF; }
-    .hero { position:relative; display:flex; align-items:center; min-height:350px; margin:23px 0 20px; padding:42px clamp(22px,5vw,66px); overflow:hidden; border:1px solid #1F384C; border-radius:18px; background-color:#081722; background-image:linear-gradient(90deg,rgba(4,14,23,.91) 0%,rgba(4,14,23,.78) 43%,rgba(4,14,23,.35) 100%),url("__CABECALHO__"); background-size:cover; background-position:center 48%; }
+    .hero { position:relative; display:flex; align-items:center; min-height:290px; margin:20px 0 18px; padding:30px clamp(22px,5vw,60px); overflow:hidden; border:1px solid #1F384C; border-radius:18px; background-color:#081722; background-image:linear-gradient(90deg,rgba(4,14,23,.94) 0%,rgba(4,14,23,.86) 54%,rgba(4,14,23,.28) 100%),url("__CABECALHO__"); background-size:100% 100%,auto 88%; background-position:center,right center; background-repeat:no-repeat; }
     .hero-copy { position:relative; z-index:1; max-width:670px; }
     .hero-label { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid #FFFFFF45; border-radius:7px; color:#D9EAFF; background:#0A2238B8; font-size:9px; font-weight:800; letter-spacing:1px; }
-    .hero h1 { max-width:690px; margin:15px 0 10px; color:#FFFFFF; font-size:clamp(32px,4.6vw,51px); font-weight:800; line-height:1.08; text-shadow:0 2px 18px #0008; }
+    .hero h1 { max-width:690px; margin:12px 0 9px; color:#FFFFFF; font-size:clamp(30px,3.8vw,44px); font-weight:800; line-height:1.08; text-shadow:0 2px 18px #0008; }
     .hero h1 span { color:#A8D5FF; }
     .hero p { max-width:500px; margin:0; color:#E3EAF1; font-size:13px; line-height:1.75; text-shadow:0 1px 10px #0008; }
     .hero-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:19px; }
@@ -98,7 +99,7 @@ st.markdown(
     @media(max-width:760px) {
       .block-container { padding:1rem 1rem 2rem; }
       .brand-bar { align-items:flex-start; flex-direction:column; }
-      .hero { min-height:300px; padding:27px 22px; background-position:center center; }
+      .hero { min-height:280px; padding:25px 22px; background-size:100% 100%,auto 72%; background-position:center,right bottom; }
       .hero h1 { max-width:500px; font-size:34px; }
       .trust-row { grid-template-columns:1fr; gap:8px; padding:12px; }
       .trust-item { justify-content:flex-start; }
@@ -194,6 +195,8 @@ def carregar_ofertas():
 def logo_html():
     # A arte principal aparece em tamanho amplo no fundo do cabeçalho.
     # O lockup mantém o nome da marca sem reduzir a imagem a um ícone.
+    if FOTO_CABECALHO:
+        return f'<img class="brand-image" src="{FOTO_CABECALHO}" alt="O Garimpeiro — achados da semana">'
     return '<div class="brand-mark">OG</div>'
 
 
