@@ -9,13 +9,25 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 # --- Configuração ---
-st.set_page_config(page_title="Vitrine do Garimpeiro", page_icon="💎", layout="wide")
+st.set_page_config(page_title="Vitrine do Garimpeiro", page_icon="🛍️", layout="wide")
 
 COR_PRINCIPAL = "#155EEF"
 ARQUIVO_OFERTAS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "historico_postagens_teste.txt")
 ARQUIVO_LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo.png")
 ID_ANALYTICS = "G-3RBXX5TFM3"
 ITENS_POR_PAGINA = 15
+
+def carregar_fundo_cabecalho():
+    if not os.path.exists(ARQUIVO_LOGO):
+        return ""
+    try:
+        with open(ARQUIVO_LOGO, "rb") as arquivo:
+            imagem = base64.b64encode(arquivo.read()).decode("ascii")
+        return f"data:image/png;base64,{imagem}"
+    except OSError:
+        return ""
+
+FOTO_CABECALHO = carregar_fundo_cabecalho()
 
 # Mantém o ID do Google Analytics fornecido no código original.
 components.html(
@@ -43,22 +55,21 @@ st.markdown(
     h1,h2,h3 { font-family:'Manrope','DM Sans',sans-serif; letter-spacing:-.035em; }
     .brand-bar { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:8px 0 17px; border-bottom:1px solid #E8EBF0; }
     .brand-lockup { display:flex; align-items:center; gap:11px; }
-    .brand-mark { width:43px; height:43px; display:grid; place-items:center; border-radius:14px; color:#fff; background:linear-gradient(145deg,#2877FF,#1553DC); font-size:22px; box-shadow:0 5px 14px #155eef2a; }
+    .brand-mark { width:43px; height:43px; display:grid; place-items:center; border-radius:14px; color:#fff; background:linear-gradient(145deg,#2877FF,#1553DC); font:800 14px Manrope,sans-serif; letter-spacing:-.5px; box-shadow:0 5px 14px #155eef2a; }
     .brand-name { color:#17233B; font:800 19px/1.1 'Manrope',sans-serif; letter-spacing:-.8px; }
     .brand-sub { display:block; margin-top:4px; color:#8993A5; font:700 8px/1 'DM Sans',sans-serif; letter-spacing:1.4px; }
     .social-nav { display:flex; flex-wrap:wrap; gap:8px; }
     .social-nav a { display:inline-flex; align-items:center; gap:7px; padding:9px 12px; border:1px solid #E5EAF2; border-radius:9px; color:#536176!important; background:#fff; font-size:11px; font-weight:700; text-decoration:none!important; transition:.18s; }
     .social-nav a:hover { border-color:#B9D0FA; color:#155EEF!important; background:#F5F8FF; }
-    .hero { position:relative; display:flex; align-items:center; min-height:300px; margin:23px 0 20px; padding:36px clamp(22px,5vw,66px); overflow:hidden; border:1px solid #DFEAFE; border-radius:18px; background:linear-gradient(115deg,#EDF4FF 0%,#EAF2FF 58%,#E2EDFF 100%); }
-    .hero-copy { position:relative; z-index:1; max-width:690px; }
-    .hero-label { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid #D8E6FC; border-radius:7px; color:#2D64C3; background:#FFFFFFB8; font-size:9px; font-weight:800; letter-spacing:1px; }
-    .hero h1 { max-width:690px; margin:15px 0 10px; color:#19243A; font-size:clamp(32px,4.6vw,51px); font-weight:800; line-height:1.08; }
-    .hero h1 span { color:var(--azul); }
-    .hero p { max-width:500px; margin:0; color:#5D687A; font-size:13px; line-height:1.75; }
+    .hero { position:relative; display:flex; align-items:center; min-height:350px; margin:23px 0 20px; padding:42px clamp(22px,5vw,66px); overflow:hidden; border:1px solid #1F384C; border-radius:18px; background-color:#081722; background-image:linear-gradient(90deg,rgba(4,14,23,.91) 0%,rgba(4,14,23,.78) 43%,rgba(4,14,23,.35) 100%),url("__CABECALHO__"); background-size:cover; background-position:center 48%; }
+    .hero-copy { position:relative; z-index:1; max-width:670px; }
+    .hero-label { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid #FFFFFF45; border-radius:7px; color:#D9EAFF; background:#0A2238B8; font-size:9px; font-weight:800; letter-spacing:1px; }
+    .hero h1 { max-width:690px; margin:15px 0 10px; color:#FFFFFF; font-size:clamp(32px,4.6vw,51px); font-weight:800; line-height:1.08; text-shadow:0 2px 18px #0008; }
+    .hero h1 span { color:#A8D5FF; }
+    .hero p { max-width:500px; margin:0; color:#E3EAF1; font-size:13px; line-height:1.75; text-shadow:0 1px 10px #0008; }
     .hero-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:19px; }
-    .hero-links a { display:inline-flex; align-items:center; gap:8px; padding:11px 15px; border:1px solid #D4E2F9; border-radius:9px; color:#2857A6!important; background:#FFFFFFB8; font-size:11px; font-weight:700; text-decoration:none!important; }
+    .hero-links a { display:inline-flex; align-items:center; gap:8px; padding:11px 15px; border:1px solid #FFFFFF65; border-radius:9px; color:#FFFFFF!important; background:#071A2AB8; font-size:11px; font-weight:700; text-decoration:none!important; }
     .hero-links a:first-child { border-color:var(--azul); color:#fff!important; background:var(--azul); }
-    .hero-gem { position:absolute; right:8%; top:50%; transform:translateY(-50%) rotate(-9deg); width:190px; height:190px; display:grid; place-items:center; border:10px solid #FFFFFFAE; border-radius:37px; color:#fff; background:linear-gradient(145deg,#2475FF,#1551CE); box-shadow:0 24px 50px #2858A329; font-size:92px; }
     .trust-row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 35px; padding:13px 10px; border:1px solid #ECEFF4; border-radius:13px; background:#fff; }
     .trust-item { display:flex; align-items:center; justify-content:center; gap:9px; color:#43516A; font-size:10px; font-weight:700; }
     .trust-item span { display:grid; place-items:center; width:30px; height:30px; border-radius:9px; color:#155EEF; background:#F0F5FF; font-size:15px; }
@@ -87,9 +98,8 @@ st.markdown(
     @media(max-width:760px) {
       .block-container { padding:1rem 1rem 2rem; }
       .brand-bar { align-items:flex-start; flex-direction:column; }
-      .hero { min-height:260px; padding:27px 22px; }
+      .hero { min-height:300px; padding:27px 22px; background-position:center center; }
       .hero h1 { max-width:500px; font-size:34px; }
-      .hero-gem { right:-37px; top:auto; bottom:-47px; width:145px; height:145px; opacity:.15; font-size:72px; }
       .trust-row { grid-template-columns:1fr; gap:8px; padding:12px; }
       .trust-item { justify-content:flex-start; }
       .offer-photo-wrap { height:155px; }
@@ -101,7 +111,7 @@ st.markdown(
     }
     @media(max-width:390px) { .offer-photo-wrap { height:125px; } .offer-body { padding:8px; } .offer-title { font-size:10px; } }
     </style>
-    """,
+    """.replace("__CABECALHO__", FOTO_CABECALHO),
     unsafe_allow_html=True,
 )
 
@@ -182,14 +192,9 @@ def carregar_ofertas():
 
 
 def logo_html():
-    if os.path.exists(ARQUIVO_LOGO):
-        try:
-            with open(ARQUIVO_LOGO, "rb") as arquivo:
-                encoded = base64.b64encode(arquivo.read()).decode("ascii")
-            return f'<img src="data:image/png;base64,{encoded}" alt="Logo O Garimpeiro" style="width:43px;height:43px;border-radius:14px;object-fit:cover;">'
-        except OSError:
-            pass
-    return '<div class="brand-mark">💎</div>'
+    # A arte principal aparece em tamanho amplo no fundo do cabeçalho.
+    # O lockup mantém o nome da marca sem reduzir a imagem a um ícone.
+    return '<div class="brand-mark">OG</div>'
 
 
 def resetar_pagina():
@@ -223,12 +228,11 @@ st.markdown(
     </div>
     <section class="hero">
       <div class="hero-copy">
-        <div class="hero-label">💎 &nbsp;PARA QUEM AMA UM BOM ACHADO</div>
+        <div class="hero-label">✦ &nbsp;PARA QUEM AMA UM BOM ACHADO</div>
         <h1>Menos tempo procurando.<br><span>Mais motivos para economizar.</span></h1>
         <p>A gente garimpa. Você aproveita. Encontre ofertas que valem a pena e escolha como quer garimpar.</p>
         <div class="hero-links"><a href="#ofertas">Ver ofertas &nbsp;→</a><a href="{whatsapp}" target="_blank" rel="noopener noreferrer">Entrar no grupo &nbsp;↗</a></div>
       </div>
-      <div class="hero-gem" aria-hidden="true">💎</div>
     </section>
     <div class="trust-row">
       <div class="trust-item"><span>✧</span> Achados que valem a pena</div>
@@ -310,7 +314,7 @@ else:
             link = escapar(oferta["link"])
             preco_de = formatar_preco(oferta["preco_de"])
             preco_por = formatar_preco(oferta["preco_por"])
-            foto_html = f'<img class="offer-photo" src="{imagem}" alt="{titulo}" loading="lazy">' if imagem else '<div class="offer-photo" style="display:grid;place-items:center;color:#7392C4;font-size:54px">💎</div>'
+            foto_html = f'<img class="offer-photo" src="{imagem}" alt="{titulo}" loading="lazy">' if imagem else '<div class="offer-photo" style="display:grid;place-items:center;color:#7392C4;font-size:48px">📦</div>'
             desconto_html = f'<span class="discount-pill">-{oferta["desconto"]}% OFF</span>' if oferta["desconto"] > 0 else ""
             card = f"""
             <article class="offer-card">
